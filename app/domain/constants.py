@@ -1,0 +1,1 @@
+CURRENCIES = ["USD", "EUR", "GBP", "PLN"]
