@@ -5,6 +5,6 @@ class DomainError(Exception):
 
 
 class DomainValidationError(DomainError):
-    def __init__(self, model: str, attribute: str, message: str) -> None:
-        self.description = f"{model} {attribute} is incorrect - {message}"
+    def __init__(self, errors: list[str]) -> None:
+        self.description = f"Validation error: {'; '.join(errors)}"
         super().__init__(self.description)
