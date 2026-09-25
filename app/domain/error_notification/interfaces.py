@@ -13,5 +13,9 @@ class Notifiable(ABC):
     def notifications(self) -> list[Notification]:
         return self._notifications
 
+    @property
+    def notifications_str(self) -> list[str]:
+        return [str(n) for n in self._notifications]
+
     def is_valid(self) -> bool:
         return not self._notifications
