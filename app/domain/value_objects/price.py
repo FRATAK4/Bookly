@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from dataclasses import dataclass
 
 from app.domain.constants import CURRENCIES, MAX_PRICE, MIN_PRICE
@@ -5,7 +7,7 @@ from app.domain.error_notification.interfaces import NotifiableExecutor
 from app.domain.error_notification.models import Notification
 
 
-@dataclass
+@dataclass(frozen=True)
 class Price(NotifiableExecutor):
     value: float
     currency: str
@@ -15,15 +17,15 @@ class Price(NotifiableExecutor):
         self._check_currency(self.currency)
         self.execute_validation()
 
-    def update_value(self, new_value: float) -> None:
+    def update_value(self, new_value: float) -> Price:
         self._check_value(new_value)
         self.execute_validation()
-        self.value = new_value
+        return Price(new_value, self.currency)
 
-    def update_currency(self, new_currency: str) -> None:
+    def update_currency(self, new_currency: str) -> Price:
         self._check_currency(new_currency)
         self.execute_validation()
-        self.currency = new_currency
+        return Price(self.value, new_currency)
 
     def _check_value(self, value: float) -> None:
         if str(value)[::-1].find(".") > 2:
