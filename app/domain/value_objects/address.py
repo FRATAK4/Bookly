@@ -1,12 +1,12 @@
 from dataclasses import dataclass
 
 from app.domain.constants import COORDINATES_ACCURACY, MAX_NAME_LENGTH
-from app.domain.error_notification.interfaces import NotifiableExecutor
+from app.domain.error_notification.interfaces import Notifiable
 from app.domain.error_notification.models import Notification
 
 
 @dataclass(frozen=True)
-class Address(NotifiableExecutor):
+class Address(Notifiable):
     name: str
     latitude: float
     longitude: float
@@ -15,7 +15,6 @@ class Address(NotifiableExecutor):
         self._check_name()
         self._check_latitude()
         self._check_longitude()
-        self.execute_validation()
 
     def _check_name(self) -> None:
         if self.name.strip() != self.name:
