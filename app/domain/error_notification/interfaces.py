@@ -1,22 +1,35 @@
+from __future__ import annotations
+
 from abc import ABC
+from typing import cast
 
 from app.domain.error_notification.models import Notification
 from app.domain.exceptions import DomainValidationError
 
 
-class NotifiableExecutor(ABC):
-    _notifications: list[Notification] = []
-
-    def add_notification(self, notification: Notification) -> None:
-        self._notifications.append(notification)
+class Notifiable(ABC):
+    _notifications: list[Notification]
 
     @property
     def notifications(self) -> list[Notification]:
-        return self._notifications
+        if "_notifications" not in self.__dict__:
+            setattr(self, "_notifications", [])
+        return cast(list[Notification], self.__dict__["_notifications"])
 
-    def execute_validation(self) -> None:
-        if not self.is_valid():
-            raise DomainValidationError([str(n) for n in self._notifications])
+    def add_notification(self, notification: Notification) -> None:
+        self.notifications.append(notification)
+
+    def clear_notifications(self) -> None:
+        self.notifications.clear()
+
+    def absorb(self, other: Notifiable) -> None:
+        self.notifications.extend(other.notifications)
 
     def is_valid(self) -> bool:
-        return not self._notifications
+        return not self.notifications
+
+
+class NotifiableExecutor(Notifiable):
+    def execute_validation(self) -> None:
+        if not self.is_valid():
+            raise DomainValidationError([str(n) for n in self.notifications])
