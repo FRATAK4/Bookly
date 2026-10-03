@@ -1,5 +1,4 @@
 import re
-from dataclasses import dataclass
 
 from app.domain.constants import (
     EMAIL_REGEX,
@@ -13,23 +12,31 @@ from app.domain.exceptions import IncorrectPasswordError
 from app.domain.value_objects.address import Address
 
 
-@dataclass
 class User(NotifiableExecutor):
-    email: str
-    phone: str
-    name: str
-    surname: str
-    password: str
-    address: Address
+    def __init__(
+        self,
+        email: str,
+        phone: str,
+        name: str,
+        surname: str,
+        password: str,
+        address: Address,
+    ) -> None:
+        self._check_email(email)
+        self._check_phone(phone)
+        self._check_name(name)
+        self._check_name(surname)
+        self._check_password(password)
+        self.absorb(address)
 
-    def __post_init__(self) -> None:
-        self._check_email(self.email)
-        self._check_phone(self.phone)
-        self._check_name(self.name)
-        self._check_name(self.surname)
-        self._check_password(self.password)
-        self.absorb(self.address)
         self.execute_validation()
+
+        self.email = email
+        self.phone = phone
+        self.name = name
+        self.surname = surname
+        self.password = password
+        self.address = address
 
     def edit_profile(
         self,
