@@ -21,3 +21,5 @@ PASSWORD_REGEX = {
     "regex": r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$",
     "description": "Password has to be at least 8 characters long and include an uppercase letter, a lowercase letter, a number, and a special character",
 }
+
+MAX_SLOTS_AVAILABLE = 1000
