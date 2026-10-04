@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 import re
+from uuid import UUID, uuid4
 
 from app.domain.constants import (
     EMAIL_REGEX,
@@ -6,15 +9,17 @@ from app.domain.constants import (
     PHONE_REGEX,
     USER_NAME_REGEX,
 )
+from app.domain.entities.entity import Entity
 from app.domain.error_notification.interfaces import NotifiableExecutor
 from app.domain.error_notification.models import Notification
 from app.domain.exceptions import IncorrectPasswordError
 from app.domain.value_objects.address import Address
 
 
-class User(NotifiableExecutor):
+class User(Entity, NotifiableExecutor):
     def __init__(
         self,
+        id_: UUID,
         email: str,
         phone: str,
         name: str,
@@ -31,12 +36,25 @@ class User(NotifiableExecutor):
 
         self.execute_validation()
 
+        super().__init__(id_)
         self.email = email
         self.phone = phone
         self.name = name
         self.surname = surname
         self.password = password
         self.address = address
+
+    @classmethod
+    def register(
+        cls,
+        email: str,
+        phone: str,
+        name: str,
+        surname: str,
+        password: str,
+        address: Address,
+    ) -> User:
+        return cls(uuid4(), email, phone, name, surname, password, address)
 
     def edit_profile(
         self,
