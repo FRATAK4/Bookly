@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
 from app.domain.constants import MAX_IN_ADVANCE_TIME, MIN_IN_ADVANCE_TIME, NAME_REGEX
+from app.domain.entities.available_date import AvailableDate
 from app.domain.entities.entity import Entity
 from app.domain.error_notification.interfaces import NotifiableExecutor
 from app.domain.error_notification.models import Notification
@@ -48,6 +49,41 @@ class Service(Entity, NotifiableExecutor):
         return cls(
             uuid4(), name, price, availability, in_advance_reservation_time, business_id
         )
+
+    def initialize_available_dates(self) -> list[AvailableDate]:
+        available_dates = []
+
+        now = datetime.now()
+        today = True
+        current_date = datetime(
+            now.year, now.month, now.day, now.hour, (now.minute // 15 + 1) * 15
+        )
+        end_date = current_date + self.in_advance_reservation_time
+        while current_date <= end_date:
+            for quarter_of_hour, slots_number in self.availability.get_by_day_number(
+                current_date.weekday()
+            ).items():
+                if today and timedelta(
+                    hours=quarter_of_hour.hour, minutes=quarter_of_hour.quarter * 15
+                ) <= timedelta(hours=current_date.hour, minutes=current_date.minute):
+                    continue
+                available_dates.append(
+                    AvailableDate.register(
+                        datetime(
+                            year=current_date.year,
+                            month=current_date.month,
+                            day=current_date.day,
+                            hour=quarter_of_hour.hour,
+                            minute=quarter_of_hour.quarter * 15,
+                        ),
+                        slots_number,
+                        self.id,
+                    )
+                )
+            today = False
+            current_date += timedelta(days=1)
+
+        return available_dates
 
     def _check_name(self, name: str) -> None:
         if not re.fullmatch(NAME_REGEX["regex"], name):
