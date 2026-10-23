@@ -20,6 +20,20 @@ class Availability(Notifiable):
         for day_of_week, quarter_dict in vars(self).items():
             self._check_day_of_week(day_of_week, quarter_dict)
 
+    def get_by_day_number(self, day_number: int) -> dict[QuarterOfHour, int]:
+        day_dict = {
+            0: self.monday,
+            1: self.tuesday,
+            2: self.wednesday,
+            3: self.thursday,
+            4: self.friday,
+            5: self.saturday,
+            6: self.sunday,
+        }
+        if day_number not in day_dict:
+            raise ValueError("No such day number")
+        return day_dict[day_number]
+
     def _check_day_of_week(
         self, day_of_week: str, quarters_dict: dict[QuarterOfHour, int]
     ) -> None:
