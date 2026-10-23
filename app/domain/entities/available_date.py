@@ -12,7 +12,12 @@ from app.domain.exceptions import DomainError
 
 class AvailableDate(Entity, Notifiable):
     def __init__(
-        self, id_: UUID, date: datetime, slots_available: int, service_id: UUID
+        self,
+        id_: UUID,
+        date: datetime,
+        slots_available: int,
+        client_ids: set[UUID],
+        service_id: UUID,
     ) -> None:
         self._check_date(date)
         self._check_slots_available(slots_available)
@@ -20,22 +25,14 @@ class AvailableDate(Entity, Notifiable):
         super().__init__(id_)
         self.date = date
         self.slots_available = slots_available
+        self.client_ids = client_ids
         self.service_id = service_id
-        self.client_ids: set[UUID] = set()
-
-    def __eq__(self, other: object) -> bool:
-        if not isinstance(other, type(self)):
-            raise NotImplementedError
-        return (self.service_id, self.date) == (other.service_id, other.date)
-
-    def __hash__(self) -> int:
-        return hash((self.service_id, self.date))
 
     @classmethod
     def register(
         cls, date: datetime, slots_available: int, service_id: UUID
     ) -> AvailableDate:
-        return cls(uuid4(), date, slots_available, service_id)
+        return cls(uuid4(), date, slots_available, set(), service_id)
 
     def book(self, client_id: UUID) -> None:
         if self.date < datetime.now():

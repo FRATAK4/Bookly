@@ -1,10 +1,15 @@
+from datetime import timedelta
+
 CURRENCIES = ["USD", "EUR", "GBP", "PLN"]
 BUSINESS_TYPES = ["barber_shop", "tatoo_saloon"]
 MIN_PRICE = 0
 MAX_PRICE = 1000000
-MAX_NAME_LENGTH = 100
 COORDINATES_ACCURACY = 5
 
+NAME_REGEX = {
+    "regex": r"^[a-zA-Z0-9][a-zA-Z0-9\s\-\'&.,]{0,98}[a-zA-Z0-9]$",
+    "description": "Name has to be 2 to 100 characters long, start and end with a letter or number, and contain only letters, numbers, spaces, hyphens, ampersands, apostrophes, commas, or dots",
+}
 EMAIL_REGEX = {
     "regex": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,7}",
     "description": "Email has to be a valid address containing an '@' symbol and a domain",
@@ -14,8 +19,8 @@ PHONE_REGEX = {
     "description": "Phone number has to be 8 to 15 digits long and may start with a '+' sign",
 }
 USER_NAME_REGEX = {
-    "regex": r"^[\p{L}\p{M}\s\-']{2,30}$",
-    "description": "Name has to be 2 to 30 characters long and contain only letters, spaces, hyphens, or apostrophes",
+    "regex": r"^[a-zA-Z][a-zA-Z\s\-']{0,28}[a-zA-Z]$",
+    "description": "Name has to be 2 to 30 characters long, start and end with a letter, and contain only English letters, spaces, hyphens, or apostrophes",
 }
 PASSWORD_REGEX = {
     "regex": r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$",
@@ -23,3 +28,4 @@ PASSWORD_REGEX = {
 }
 
 MAX_SLOTS_AVAILABLE = 1000
+MIN_IN_ADVANCE_TIME, MAX_IN_ADVANCE_TIME = timedelta(weeks=1), timedelta(weeks=12)

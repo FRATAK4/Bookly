@@ -1,6 +1,7 @@
+import re
 from dataclasses import dataclass
 
-from app.domain.constants import COORDINATES_ACCURACY, MAX_NAME_LENGTH
+from app.domain.constants import COORDINATES_ACCURACY, NAME_REGEX
 from app.domain.error_notification.interfaces import Notifiable
 from app.domain.error_notification.models import Notification
 
@@ -17,20 +18,12 @@ class Address(Notifiable):
         self._check_longitude()
 
     def _check_name(self) -> None:
-        if self.name.strip() != self.name:
+        if not re.fullmatch(NAME_REGEX["regex"], self.name):
             self.add_notification(
                 Notification(
                     model="Address",
                     field="name",
-                    message=f"{self.name} is not stripped",
-                )
-            )
-        if 0 < len(self.name) <= MAX_NAME_LENGTH:
-            self.add_notification(
-                Notification(
-                    model="Address",
-                    field="name",
-                    message=f"length of {self.name} is out of permissible range",
+                    message=f"{NAME_REGEX['description']}",
                 )
             )
 
