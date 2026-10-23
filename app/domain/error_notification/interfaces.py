@@ -13,7 +13,7 @@ class Notifiable(ABC):
     @property
     def notifications(self) -> list[Notification]:
         if "_notifications" not in self.__dict__:
-            setattr(self, "_notifications", [])
+            object.__setattr__(self, "_notifications", [])
         return cast(list[Notification], self.__dict__["_notifications"])
 
     def add_notification(self, notification: Notification) -> None:
