@@ -85,6 +85,19 @@ class Service(Entity, NotifiableExecutor):
 
         return available_dates
 
+    def edit_service(self, name: str | None, price: Price | None) -> None:
+        if name is not None:
+            self._check_name(name)
+        if price is not None:
+            self.absorb(price)
+
+        self.execute_validation()
+
+        if name is not None:
+            self.name = name
+        if price is not None:
+            self.price = price
+
     def _check_name(self, name: str) -> None:
         if not re.fullmatch(NAME_REGEX["regex"], name):
             self.add_notification(
