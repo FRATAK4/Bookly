@@ -10,6 +10,10 @@ NAME_REGEX = {
     "regex": r"^[a-zA-Z0-9][a-zA-Z0-9\s\-\'&.,]{0,98}[a-zA-Z0-9]$",
     "description": "Name has to be 2 to 100 characters long, start and end with a letter or number, and contain only letters, numbers, spaces, hyphens, ampersands, apostrophes, commas, or dots",
 }
+DESCRIPTION_REGEX = {
+    "regex": r"(?s)^\S.{0,1998}\S$",
+    "description": "Description has to be 2 to 2000 characters long and cannot start or end with whitespace",
+}
 EMAIL_REGEX = {
     "regex": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,7}",
     "description": "Email has to be a valid address containing an '@' symbol and a domain",
