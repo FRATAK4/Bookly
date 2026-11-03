@@ -55,7 +55,7 @@ class Business(Entity, NotifiableExecutor):
     ) -> Business:
         return cls(uuid4(), name, description, address, business_type, 0, owners_email)
 
-    def edit_business(
+    def edit(
         self,
         name: str | None = None,
         description: str | None = None,

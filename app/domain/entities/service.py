@@ -50,6 +50,19 @@ class Service(Entity, NotifiableExecutor):
             uuid4(), name, price, availability, in_advance_reservation_time, business_id
         )
 
+    def edit(self, name: str | None, price: Price | None) -> None:
+        if name is not None:
+            self._check_name(name)
+        if price is not None:
+            self.absorb(price)
+
+        self.execute_validation()
+
+        if name is not None:
+            self.name = name
+        if price is not None:
+            self.price = price
+
     def initialize_available_dates(self) -> list[AvailableDate]:
         available_dates = []
 
@@ -84,19 +97,6 @@ class Service(Entity, NotifiableExecutor):
             current_date += timedelta(days=1)
 
         return available_dates
-
-    def edit_service(self, name: str | None, price: Price | None) -> None:
-        if name is not None:
-            self._check_name(name)
-        if price is not None:
-            self.absorb(price)
-
-        self.execute_validation()
-
-        if name is not None:
-            self.name = name
-        if price is not None:
-            self.price = price
 
     def _check_name(self, name: str) -> None:
         if not re.fullmatch(NAME_REGEX["regex"], name):
