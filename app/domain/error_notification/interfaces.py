@@ -32,4 +32,6 @@ class Notifiable(ABC):
 class NotifiableExecutor(Notifiable):
     def execute_validation(self) -> None:
         if not self.is_valid():
-            raise DomainValidationError([str(n) for n in self.notifications])
+            errors = [str(n) for n in self.notifications]
+            self.clear_notifications()
+            raise DomainValidationError(errors)
