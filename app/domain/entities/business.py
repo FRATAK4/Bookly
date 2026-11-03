@@ -7,6 +7,7 @@ from app.domain.constants import (
     BUSINESS_TYPES,
     DESCRIPTION_REGEX,
     EMAIL_REGEX,
+    MAX_SERVICE_COUNT,
     NAME_REGEX,
 )
 from app.domain.entities.entity import Entity
@@ -30,6 +31,7 @@ class Business(Entity, NotifiableExecutor):
         self._check_description(description)
         self.absorb(address)
         self._check_business_type(business_type)
+        self._check_service_count(service_count)
         self._check_owners_email(owners_email)
 
         self.execute_validation()
@@ -80,6 +82,11 @@ class Business(Entity, NotifiableExecutor):
         if business_type is not None:
             self.business_type = business_type
 
+    def increase_service_count(self) -> None:
+        self._check_service_count(self.service_count + 1)
+        self.execute_validation()
+        self.service_count += 1
+
     def _check_name(self, name: str) -> None:
         if not re.fullmatch(NAME_REGEX["regex"], name):
             self.add_notification(
@@ -107,6 +114,16 @@ class Business(Entity, NotifiableExecutor):
                     model="Business",
                     field="business type",
                     message=f"{business_type} is not one of {BUSINESS_TYPES}",
+                )
+            )
+
+    def _check_service_count(self, service_count: int) -> None:
+        if service_count > MAX_SERVICE_COUNT:
+            self.add_notification(
+                Notification(
+                    model="Business",
+                    field="service count",
+                    message=f"number of services exceeds {MAX_SERVICE_COUNT}",
                 )
             )
 
