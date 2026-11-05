@@ -19,7 +19,7 @@ EMAIL_REGEX = {
     "description": "Email has to be a valid address containing an '@' symbol and a domain",
 }
 PHONE_REGEX = {
-    "regex": r"^\\+?[1-9][0-9]{7,14}$",
+    "regex": r"^\+?[1-9][0-9]{7,14}$",
     "description": "Phone number has to be 8 to 15 digits long and may start with a '+' sign",
 }
 USER_NAME_REGEX = {
