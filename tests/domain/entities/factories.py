@@ -4,6 +4,7 @@ from uuid import uuid4
 
 import factory
 
+from app.domain.constants import BUSINESS_TYPES
 from app.domain.entities.available_date import AvailableDate
 from app.domain.entities.business import Business
 from app.domain.entities.service import Service
@@ -28,6 +29,16 @@ class UserFactory(factory.Factory):  # type: ignore[type-arg]
 class BusinessFactory(factory.Factory):  # type: ignore[type-arg]
     class Meta:
         model = Business
+
+    id_ = factory.LazyFunction(uuid4)
+    name = factory.Sequence(lambda n: f"business_name{n}")
+    description = factory.Sequence(lambda n: f"some long decription {n}")
+    address: factory.SubFactory[Business, Address] = factory.SubFactory(AddressFactory)
+    business_type: factory.Iterator[str, str] = factory.Iterator(
+        BUSINESS_TYPES, cycle=True
+    )
+    service_count = 0
+    owners_email = email = factory.Sequence(lambda n: f"user_email{n}@example.com")
 
 
 class ServiceFactory(factory.Factory):  # type: ignore[type-arg]
