@@ -1,16 +1,28 @@
 from __future__ import annotations
 
+import random
+from datetime import timedelta
 from uuid import uuid4
 
 import factory
 
-from app.domain.constants import BUSINESS_TYPES
+from app.domain.constants import (
+    BUSINESS_TYPES,
+    MAX_IN_ADVANCE_TIME,
+    MIN_IN_ADVANCE_TIME,
+)
 from app.domain.entities.available_date import AvailableDate
 from app.domain.entities.business import Business
 from app.domain.entities.service import Service
 from app.domain.entities.user import User
 from app.domain.value_objects.address import Address
-from tests.domain.value_objects.factories import AddressFactory
+from app.domain.value_objects.availability import Availability
+from app.domain.value_objects.price import Price
+from tests.domain.value_objects.factories import (
+    AddressFactory,
+    AvailabilityFactory,
+    PriceFactory,
+)
 
 
 class UserFactory(factory.Factory):  # type: ignore[type-arg]
@@ -44,6 +56,24 @@ class BusinessFactory(factory.Factory):  # type: ignore[type-arg]
 class ServiceFactory(factory.Factory):  # type: ignore[type-arg]
     class Meta:
         model = Service
+
+    id_ = factory.LazyFunction(uuid4)
+    name = factory.Sequence(lambda n: f"service_name{n}")
+    price: factory.SubFactory[Service, Price] = factory.SubFactory(PriceFactory)
+    availability: factory.SubFactory[Service, Availability] = factory.SubFactory(
+        AvailabilityFactory
+    )
+    in_advance_reservation_time = factory.LazyFunction(
+        lambda: (
+            MIN_IN_ADVANCE_TIME
+            + timedelta(
+                random.randint(
+                    0, int((MAX_IN_ADVANCE_TIME - MIN_IN_ADVANCE_TIME).total_seconds())
+                )
+            )
+        )
+    )
+    business_id = factory.LazyFunction(uuid4)
 
 
 class AvailableDateFactory(factory.Factory):  # type: ignore[type-arg]
