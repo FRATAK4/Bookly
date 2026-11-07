@@ -31,11 +31,11 @@ class UserFactory(factory.Factory):  # type: ignore[type-arg]
         model = User
 
     id_ = factory.LazyFunction(uuid4)
-    email = factory.Sequence(lambda n: f"user_email{n}@example.com")
+    email = factory.Sequence(lambda n: f"user-email{n}@example.com")
     phone: factory.Faker[User, str] = factory.Faker("numerify", text="+48#########")
-    name = factory.Sequence(lambda n: f"user_name{n}")
-    surname = factory.Sequence(lambda n: f"user_surname{n}")
-    password = factory.Sequence(lambda n: f"user_password{n}")
+    name = factory.Sequence(lambda n: f"user-name{n}")
+    surname = factory.Sequence(lambda n: f"user-surname{n}")
+    password = factory.Sequence(lambda n: f"user-password{n}")
     address: factory.SubFactory[User, Address] = factory.SubFactory(AddressFactory)
 
 
@@ -44,7 +44,7 @@ class BusinessFactory(factory.Factory):  # type: ignore[type-arg]
         model = Business
 
     id_ = factory.LazyFunction(uuid4)
-    name = factory.Sequence(lambda n: f"business_name{n}")
+    name = factory.Sequence(lambda n: f"business-name{n}")
     description = factory.Sequence(lambda n: f"some long decription {n}")
     address: factory.SubFactory[Business, Address] = factory.SubFactory(AddressFactory)
     business_type: factory.Iterator[str, str] = factory.Iterator(
@@ -59,7 +59,7 @@ class ServiceFactory(factory.Factory):  # type: ignore[type-arg]
         model = Service
 
     id_ = factory.LazyFunction(uuid4)
-    name = factory.Sequence(lambda n: f"service_name{n}")
+    name = factory.Sequence(lambda n: f"service-name{n}")
     price: factory.SubFactory[Service, Price] = factory.SubFactory(PriceFactory)
     availability: factory.SubFactory[Service, Availability] = factory.SubFactory(
         AvailabilityFactory
