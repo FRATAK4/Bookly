@@ -8,6 +8,7 @@ from app.domain.constants import (
     COORDINATES_ACCURACY,
     CURRENCIES,
     MAX_PRICE,
+    MAX_SLOTS_AVAILABLE,
     MIN_PRICE,
 )
 from app.domain.value_objects.address import Address
@@ -43,9 +44,27 @@ class PriceFactory(factory.Factory):  # type: ignore[type-arg]
     currency: factory.Iterator[Price, str] = factory.Iterator(CURRENCIES, cycle=True)
 
 
+def _random_day_availability() -> dict[QuarterOfHour, int]:
+    all_quarters = [
+        QuarterOfHour(hour, quarter) for hour in range(24) for quarter in range(4)
+    ]
+    open_quarters = random.sample(all_quarters, random.randint(0, len(all_quarters)))
+    return {
+        quarter: random.randint(1, MAX_SLOTS_AVAILABLE) for quarter in open_quarters
+    }
+
+
 class AvailabilityFactory(factory.Factory):  # type: ignore[type-arg]
     class Meta:
         model = Availability
+
+    monday = factory.LazyFunction(_random_day_availability)
+    tuesday = factory.LazyFunction(_random_day_availability)
+    wednesday = factory.LazyFunction(_random_day_availability)
+    thursday = factory.LazyFunction(_random_day_availability)
+    friday = factory.LazyFunction(_random_day_availability)
+    saturday = factory.LazyFunction(_random_day_availability)
+    sunday = factory.LazyFunction(_random_day_availability)
 
 
 class QuarterOfHourFactory(factory.Factory):  # type: ignore[type-arg]
