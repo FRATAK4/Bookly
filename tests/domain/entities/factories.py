@@ -51,7 +51,7 @@ class BusinessFactory(factory.Factory):  # type: ignore[type-arg]
         BUSINESS_TYPES, cycle=True
     )
     service_count = 0
-    owners_email = email = factory.Sequence(lambda n: f"user_email{n}@example.com")
+    owners_email = factory.Sequence(lambda n: f"user_email{n}@example.com")
 
 
 class ServiceFactory(factory.Factory):  # type: ignore[type-arg]
