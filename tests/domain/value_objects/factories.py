@@ -1,8 +1,15 @@
+from __future__ import annotations
+
 import random
 
 import factory
 
-from app.domain.constants import COORDINATES_ACCURACY
+from app.domain.constants import (
+    COORDINATES_ACCURACY,
+    CURRENCIES,
+    MAX_PRICE,
+    MIN_PRICE,
+)
 from app.domain.value_objects.address import Address
 from app.domain.value_objects.availability import Availability
 from app.domain.value_objects.price import Price
@@ -29,6 +36,11 @@ class AddressFactory(factory.Factory):  # type: ignore[type-arg]
 class PriceFactory(factory.Factory):  # type: ignore[type-arg]
     class Meta:
         model = Price
+
+    value = factory.LazyFunction(
+        lambda: round(random.randint(MIN_PRICE * 100, MAX_PRICE * 100) / 100, 2)
+    )
+    currency: factory.Iterator[Price, str] = factory.Iterator(CURRENCIES, cycle=True)
 
 
 class AvailabilityFactory(factory.Factory):  # type: ignore[type-arg]
