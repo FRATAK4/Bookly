@@ -70,3 +70,6 @@ class AvailabilityFactory(factory.Factory):  # type: ignore[type-arg]
 class QuarterOfHourFactory(factory.Factory):  # type: ignore[type-arg]
     class Meta:
         model = QuarterOfHour
+
+    hour = factory.LazyFunction(lambda: random.randint(0, 23))
+    quarter = factory.LazyFunction(lambda: random.randint(0, 3))
