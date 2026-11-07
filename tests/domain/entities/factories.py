@@ -1,14 +1,15 @@
 from __future__ import annotations
 
 import random
-from datetime import timedelta
-from uuid import uuid4
+from datetime import datetime, timedelta
+from uuid import UUID, uuid4
 
 import factory
 
 from app.domain.constants import (
     BUSINESS_TYPES,
     MAX_IN_ADVANCE_TIME,
+    MAX_SLOTS_AVAILABLE,
     MIN_IN_ADVANCE_TIME,
 )
 from app.domain.entities.available_date import AvailableDate
@@ -76,6 +77,34 @@ class ServiceFactory(factory.Factory):  # type: ignore[type-arg]
     business_id = factory.LazyFunction(uuid4)
 
 
+def _random_future_quarter_of_hour() -> datetime:
+    quarter_of_hour = timedelta(minutes=15)
+    now = datetime.now()
+    next_quarter = (
+        now.replace(minute=now.minute // 15 * 15, second=0, microsecond=0)
+        + quarter_of_hour
+    )
+    max_quarters = MAX_IN_ADVANCE_TIME // quarter_of_hour
+    return next_quarter + random.randint(0, max_quarters - 1) * quarter_of_hour
+
+
+def _clients_number_range(slots_available: int) -> int:
+    lower_range = 0 if slots_available > 0 else 1
+    return random.randint(lower_range, MAX_SLOTS_AVAILABLE - slots_available)
+
+
 class AvailableDateFactory(factory.Factory):  # type: ignore[type-arg]
     class Meta:
         model = AvailableDate
+
+    id_ = factory.LazyFunction(uuid4)
+    date = factory.LazyFunction(_random_future_quarter_of_hour)
+    slots_available = factory.LazyFunction(
+        lambda: random.randint(0, MAX_SLOTS_AVAILABLE)
+    )
+    client_ids: factory.LazyAttribute[AvailableDate, set[UUID]] = factory.LazyAttribute(
+        lambda obj: set(
+            [uuid4() for _ in range(_clients_number_range(obj.slots_available))]
+        )
+    )
+    service_id = factory.LazyFunction(uuid4)
