@@ -18,11 +18,7 @@ from app.domain.value_objects.quarter_of_hour import QuarterOfHour
 
 
 def _random_coordinate(limit: int) -> float:
-    scale = int(10**COORDINATES_ACCURACY)
-    while True:
-        scaled = random.randint(-limit * scale, limit * scale)
-        if scaled % 10 != 0 and abs(scaled) >= scale // 10_000:
-            return round(scaled / scale, COORDINATES_ACCURACY)
+    return round(random.uniform(-limit, limit), COORDINATES_ACCURACY)
 
 
 class AddressFactory(factory.Factory):  # type: ignore[type-arg]
