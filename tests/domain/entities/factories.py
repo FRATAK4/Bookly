@@ -84,8 +84,9 @@ def _random_future_quarter_of_hour() -> datetime:
         now.replace(minute=now.minute // 15 * 15, second=0, microsecond=0)
         + quarter_of_hour
     )
-    max_quarters = MAX_IN_ADVANCE_TIME // quarter_of_hour
-    return next_quarter + random.randint(0, max_quarters - 1) * quarter_of_hour
+    all_quarters = MAX_IN_ADVANCE_TIME // quarter_of_hour
+
+    return next_quarter + random.randint(0, all_quarters - 1) * quarter_of_hour
 
 
 def _clients_number_range(slots_available: int) -> int:
