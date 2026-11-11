@@ -36,12 +36,12 @@ class Address(Notifiable):
                     message=f"{self.latitude} is out of <-90, 90> range",
                 )
             )
-        if str(self.latitude)[::-1].find(".") != COORDINATES_ACCURACY:
+        if str(self.latitude)[::-1].find(".") > COORDINATES_ACCURACY:
             self.add_notification(
                 Notification(
                     model="Address",
                     field="latitude",
-                    message=f"number of {self.latitude} decimal places is not {COORDINATES_ACCURACY}",
+                    message=f"number of {self.latitude} decimal places is greater than {COORDINATES_ACCURACY}",
                 )
             )
 
@@ -54,11 +54,11 @@ class Address(Notifiable):
                     message=f"{self.longitude} is out of <-180, 180> range",
                 )
             )
-        if str(self.longitude)[::-1].find(".") != COORDINATES_ACCURACY:
+        if str(self.longitude)[::-1].find(".") > COORDINATES_ACCURACY:
             self.add_notification(
                 Notification(
                     model="Address",
                     field="longitude",
-                    message=f"number of {self.longitude} decimal places is not {COORDINATES_ACCURACY}",
+                    message=f"number of {self.longitude} decimal places is greater than {COORDINATES_ACCURACY}",
                 )
             )
