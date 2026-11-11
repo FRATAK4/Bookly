@@ -26,7 +26,7 @@ from tests.domain.value_objects.factories import (
 )
 
 
-class UserFactory(factory.Factory):  # type: ignore[type-arg]
+class UserFactory(factory.Factory[User]):
     class Meta:
         model = User
 
@@ -39,7 +39,7 @@ class UserFactory(factory.Factory):  # type: ignore[type-arg]
     address: factory.SubFactory[User, Address] = factory.SubFactory(AddressFactory)
 
 
-class BusinessFactory(factory.Factory):  # type: ignore[type-arg]
+class BusinessFactory(factory.Factory[Business]):
     class Meta:
         model = Business
 
@@ -54,7 +54,7 @@ class BusinessFactory(factory.Factory):  # type: ignore[type-arg]
     owners_email = factory.Sequence(lambda n: f"user_email{n}@example.com")
 
 
-class ServiceFactory(factory.Factory):  # type: ignore[type-arg]
+class ServiceFactory(factory.Factory[Service]):
     class Meta:
         model = Service
 
@@ -94,7 +94,7 @@ def _clients_number_range(slots_available: int) -> int:
     return random.randint(lower_range, MAX_SLOTS_AVAILABLE - slots_available)
 
 
-class AvailableDateFactory(factory.Factory):  # type: ignore[type-arg]
+class AvailableDateFactory(factory.Factory[AvailableDate]):
     class Meta:
         model = AvailableDate
 
