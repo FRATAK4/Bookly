@@ -21,7 +21,7 @@ def _random_coordinate(limit: int) -> float:
     return round(random.uniform(-limit, limit), COORDINATES_ACCURACY)
 
 
-class AddressFactory(factory.Factory):  # type: ignore[type-arg]
+class AddressFactory(factory.Factory[Address]):
     class Meta:
         model = Address
 
@@ -30,7 +30,7 @@ class AddressFactory(factory.Factory):  # type: ignore[type-arg]
     longitude = factory.LazyFunction(lambda: _random_coordinate(180))
 
 
-class PriceFactory(factory.Factory):  # type: ignore[type-arg]
+class PriceFactory(factory.Factory[Price]):
     class Meta:
         model = Price
 
@@ -50,7 +50,7 @@ def _random_day_availability() -> dict[QuarterOfHour, int]:
     }
 
 
-class AvailabilityFactory(factory.Factory):  # type: ignore[type-arg]
+class AvailabilityFactory(factory.Factory[Availability]):
     class Meta:
         model = Availability
 
@@ -63,7 +63,7 @@ class AvailabilityFactory(factory.Factory):  # type: ignore[type-arg]
     sunday = factory.LazyFunction(_random_day_availability)
 
 
-class QuarterOfHourFactory(factory.Factory):  # type: ignore[type-arg]
+class QuarterOfHourFactory(factory.Factory[QuarterOfHour]):
     class Meta:
         model = QuarterOfHour
 
