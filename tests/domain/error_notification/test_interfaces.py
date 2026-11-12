@@ -59,12 +59,19 @@ class TestNotifiable:
 
 
 class TestNotifiableExecutor:
-    def test_execute_validation_raises_only_if_instance_is_not_valid(self) -> None:
+    def test_execute_validation_raises_properly_described_exception_only_if_instance_is_not_valid(
+        self,
+    ) -> None:
         fake_instance = FakeNotifiableExecutor()
         fake_instance.execute_validation()
         _add_notifications(fake_instance)
-        with pytest.raises(DomainValidationError):
+        notifications = fake_instance.notifications.copy()
+        with pytest.raises(DomainValidationError) as e:
             fake_instance.execute_validation()
+        assert (
+            "Validation error: " + "; ".join([str(n) for n in notifications])
+            == e.value.description
+        )
 
     def test_execute_validation_clears_list(self) -> None:
         fake_instance = FakeNotifiableExecutor()
