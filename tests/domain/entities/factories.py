@@ -35,7 +35,7 @@ class UserFactory(factory.Factory[User]):
     phone: factory.Faker[User, str] = factory.Faker("numerify", text="+48#########")
     name = factory.Sequence(lambda n: f"user-name{n}")
     surname = factory.Sequence(lambda n: f"user-surname{n}")
-    password = factory.Sequence(lambda n: f"user-password{n}")
+    password = factory.Sequence(lambda n: f"User-password{n}")
     address: factory.SubFactory[User, Address] = factory.SubFactory(AddressFactory)
 
 

@@ -23,8 +23,8 @@ PHONE_REGEX = {
     "description": "Phone number has to be 8 to 15 digits long and may start with a '+' sign",
 }
 USER_NAME_REGEX = {
-    "regex": r"^[a-zA-Z][a-zA-Z\s\-']{0,28}[a-zA-Z]$",
-    "description": "Name has to be 2 to 30 characters long, start and end with a letter, and contain only English letters, spaces, hyphens, or apostrophes",
+    "regex": r"^[a-zA-Z0-9\s\-']{2,30}$",
+    "description": "Name has to be 2 to 30 characters long and contain only English letters, digits, spaces, hyphens, or apostrophes",
 }
 PASSWORD_REGEX = {
     "regex": r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$",
