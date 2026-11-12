@@ -1,3 +1,6 @@
+from app.domain.constants import VALIDATION_ERROR_DESCRIPTION_FORMAT
+
+
 class DomainError(Exception):
     def __init__(self, description: str) -> None:
         self.description = description
@@ -6,7 +9,7 @@ class DomainError(Exception):
 
 class DomainValidationError(DomainError):
     def __init__(self, errors: list[str]) -> None:
-        self.description = f"Validation error: {'; '.join(errors)}"
+        self.description = VALIDATION_ERROR_DESCRIPTION_FORMAT(errors)
         super().__init__(self.description)
 
 

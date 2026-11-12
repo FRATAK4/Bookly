@@ -1,5 +1,6 @@
 import pytest
 
+from app.domain.constants import VALIDATION_ERROR_DESCRIPTION_FORMAT
 from app.domain.error_notification.interfaces import Notifiable
 from app.domain.error_notification.models import Notification
 from app.domain.exceptions import DomainValidationError
@@ -69,7 +70,7 @@ class TestNotifiableExecutor:
         with pytest.raises(DomainValidationError) as e:
             fake_instance.execute_validation()
         assert (
-            "Validation error: " + "; ".join([str(n) for n in notifications])
+            VALIDATION_ERROR_DESCRIPTION_FORMAT([str(n) for n in notifications])
             == e.value.description
         )
 

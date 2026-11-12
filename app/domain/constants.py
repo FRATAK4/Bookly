@@ -38,3 +38,7 @@ MAX_SERVICE_COUNT = 30
 
 def NOTIFICATION_FORMAT(model: str, field: str, message: str) -> str:
     return f"{model} {field}: {message}"
+
+
+def VALIDATION_ERROR_DESCRIPTION_FORMAT(errors: list[str]) -> str:
+    return "Validation error: " + "; ".join(errors)
