@@ -30,7 +30,7 @@ class User(Entity, NotifiableExecutor):
         self._check_email(email)
         self._check_phone(phone)
         self._check_name(name)
-        self._check_name(surname)
+        self._check_surname(surname)
         self._check_password(password)
         self.absorb(address)
 
@@ -118,6 +118,16 @@ class User(Entity, NotifiableExecutor):
                 Notification(
                     model="User",
                     field="name",
+                    message=f"{USER_NAME_REGEX['description']}",
+                )
+            )
+
+    def _check_surname(self, name: str) -> None:
+        if not re.fullmatch(USER_NAME_REGEX["regex"], name):
+            self.add_notification(
+                Notification(
+                    model="User",
+                    field="surname",
                     message=f"{USER_NAME_REGEX['description']}",
                 )
             )
