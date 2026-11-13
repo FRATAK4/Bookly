@@ -71,7 +71,7 @@ class User(Entity, NotifiableExecutor):
         if name is not None:
             self._check_name(name)
         if surname is not None:
-            self._check_name(surname)
+            self._check_surname(surname)
         if address is not None:
             self.absorb(address)
 
