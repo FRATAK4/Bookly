@@ -116,6 +116,17 @@ def test_invalid_attributes_raise_properly_described_exceptions(
     assert e.value.description == expected_description
 
 
+@pytest.mark.parametrize(
+    "user__phone, user__name, user__surname, user__password",
+    [
+        ("12345678", "aa", "aa", "$Abcdef1"),
+        (f"+{'1' * 15}", "a" * 30, "a" * 30, "#Valid12345"),
+    ],
+)
+def test_valid_object_on_boundaries_has_no_notifications(user: User) -> None:
+    assert user.is_valid()
+
+
 def test_valid_object_has_no_notifications(user: User) -> None:
     assert user.is_valid()
 
@@ -179,6 +190,7 @@ def test_edit_profile_with_invalid_attributes_raise_properly_described_exception
                 name="valid address name", latitude=0, longitude=0
             ),
         },
+        {},
     ],
 )
 def test_edit_profile_with_valid_attributes_add_no_notifications_and_change_only_them(
