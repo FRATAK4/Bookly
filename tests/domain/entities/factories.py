@@ -68,7 +68,7 @@ class ServiceFactory(factory.Factory[Service]):
         lambda: (
             MIN_IN_ADVANCE_TIME
             + timedelta(
-                random.randint(
+                seconds=random.randint(
                     0, int((MAX_IN_ADVANCE_TIME - MIN_IN_ADVANCE_TIME).total_seconds())
                 )
             )
