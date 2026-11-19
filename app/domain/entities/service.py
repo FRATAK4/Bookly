@@ -50,7 +50,7 @@ class Service(Entity, NotifiableExecutor):
             uuid4(), name, price, availability, in_advance_reservation_time, business_id
         )
 
-    def edit(self, name: str | None, price: Price | None) -> None:
+    def edit(self, name: str | None = None, price: Price | None = None) -> None:
         if name is not None:
             self._check_name(name)
         if price is not None:
@@ -69,8 +69,8 @@ class Service(Entity, NotifiableExecutor):
         now = datetime.now()
         today = True
         current_date = datetime(
-            now.year, now.month, now.day, now.hour, (now.minute // 15 + 1) * 15
-        )
+            now.year, now.month, now.day, now.hour, (now.minute // 15) * 15
+        ) + timedelta(minutes=15)
         end_date = current_date + self.in_advance_reservation_time
         while current_date <= end_date:
             for quarter_of_hour, slots_number in self.availability.get_by_day_number(
@@ -120,6 +120,6 @@ class Service(Entity, NotifiableExecutor):
                 Notification(
                     model="Service",
                     field="in advance reservation time",
-                    message=f"{in_advance_reservation_time} is out of <{MIN_IN_ADVANCE_TIME}, {MAX_IN_ADVANCE_TIME} range>",
+                    message=f"{in_advance_reservation_time} is out of <{MIN_IN_ADVANCE_TIME}, {MAX_IN_ADVANCE_TIME}> range",
                 )
             )
