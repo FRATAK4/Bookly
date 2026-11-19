@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+from datetime import datetime, timedelta
 from typing import Callable, TypedDict
+from uuid import UUID
 
 from app.domain.value_objects.address import Address
+from app.domain.value_objects.availability import Availability
+from app.domain.value_objects.price import Price
 
 
 class UserProfileDict(TypedDict, total=False):
@@ -38,3 +42,26 @@ class BusinessRegisterDict(BusinessEditDict, total=False):
 
 class BusinessDict(BusinessRegisterDict, total=False):
     service_count: int
+
+
+class ServiceFieldsMapperDict(TypedDict, total=False):
+    name: str
+    in_advance_reservation_time: Callable[[timedelta], str]
+
+
+class ServiceEditDict(TypedDict, total=False):
+    name: str
+    price: Price
+
+
+class ServiceDict(ServiceEditDict, total=False):
+    availability: Availability
+    in_advance_reservation_time: timedelta
+    business_id: UUID
+
+
+class AvailableDateDict(TypedDict, total=False):
+    date: datetime
+    slots_available: int
+    client_ids: set[UUID]
+    service_id: UUID
