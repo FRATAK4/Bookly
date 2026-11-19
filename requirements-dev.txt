@@ -3,3 +3,5 @@
 pre_commit==4.6.2
 pytest==9.2.0
 pytest-factoryboy==2.8.1
+pytest_freezer==0.4.9
+pytest-lazy-fixtures==1.4.1
