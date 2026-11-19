@@ -60,8 +60,11 @@ class ServiceDict(ServiceEditDict, total=False):
     business_id: UUID
 
 
-class AvailableDateDict(TypedDict, total=False):
+class AvailableDateRegisterDict(TypedDict, total=False):
     date: datetime
     slots_available: int
-    client_ids: set[UUID]
     service_id: UUID
+
+
+class AvailableDateDict(AvailableDateRegisterDict, total=False):
+    client_ids: set[UUID]
