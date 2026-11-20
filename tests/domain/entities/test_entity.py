@@ -16,3 +16,15 @@ def test_eq_returns_if_ids_are_the_same() -> None:
 
     entity1, entity2 = FakeEntity(uuid4(), 2), FakeEntity(uuid4(), 2)
     assert not entity1 == entity2
+
+
+def test_hash_is_equal_for_two_same_type_entities_with_same_id() -> None:
+    id_ = uuid4()
+    entity1, entity2 = FakeEntity(id_, 1), FakeEntity(id_, 2)
+    assert entity1.__hash__() == entity2.__hash__()
+
+
+def test_hash_is_not_equal_for_different_type_entities_with_same_id() -> None:
+    id_ = uuid4()
+    entity1, entity2 = FakeEntity(id_, 1), FakeOtherEntity(id_)
+    assert entity1.__hash__() != entity2.__hash__()
