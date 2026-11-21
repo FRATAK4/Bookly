@@ -245,7 +245,7 @@ def _get_available_date_attributes(available_date: AvailableDate) -> AvailableDa
             timedelta(days=7),
             AvailabilityFactory.build(
                 monday={
-                    QuarterOfHourFactory.build(hour=9, quarter=2): 1,
+                    QuarterOfHourFactory.build(hour=9, quarter=0): 1,
                     QuarterOfHourFactory.build(hour=10, quarter=0): 1,
                 },
                 tuesday={},
@@ -263,7 +263,7 @@ def _get_available_date_attributes(available_date: AvailableDate) -> AvailableDa
             ),
             [
                 {
-                    "date": FakeDatetime(year=2026, month=11, day=2, hour=9, minute=30),
+                    "date": FakeDatetime(year=2026, month=11, day=2, hour=9, minute=0),
                     "slots_available": 1,
                     "client_ids": set(),
                     "service_id": lf("service.id"),
@@ -290,22 +290,10 @@ def _get_available_date_attributes(available_date: AvailableDate) -> AvailableDa
                     "client_ids": set(),
                     "service_id": lf("service.id"),
                 },
-                {
-                    "date": FakeDatetime(year=2026, month=11, day=9, hour=9, minute=30),
-                    "slots_available": 1,
-                    "client_ids": set(),
-                    "service_id": lf("service.id"),
-                },
-                {
-                    "date": FakeDatetime(year=2026, month=11, day=9, hour=10, minute=0),
-                    "slots_available": 1,
-                    "client_ids": set(),
-                    "service_id": lf("service.id"),
-                },
             ],
         ),
         (
-            timedelta(days=7),
+            timedelta(days=8),
             AvailabilityFactory.build(
                 monday={
                     QuarterOfHourFactory.build(hour=9, quarter=2): 1,
@@ -320,6 +308,12 @@ def _get_available_date_attributes(available_date: AvailableDate) -> AvailableDa
             ),
             datetime(year=2026, month=11, day=2, hour=9, minute=20),
             [
+                {
+                    "date": FakeDatetime(year=2026, month=11, day=2, hour=9, minute=30),
+                    "slots_available": 1,
+                    "client_ids": set(),
+                    "service_id": lf("service.id"),
+                },
                 {
                     "date": FakeDatetime(year=2026, month=11, day=2, hour=9, minute=45),
                     "slots_available": 2,
@@ -343,6 +337,43 @@ def _get_available_date_attributes(available_date: AvailableDate) -> AvailableDa
         (
             timedelta(days=7),
             AvailabilityFactory.build(
+                monday={
+                    QuarterOfHourFactory.build(hour=8, quarter=0): 1,
+                    QuarterOfHourFactory.build(hour=9, quarter=0): 2,
+                    QuarterOfHourFactory.build(hour=9, quarter=2): 2,
+                },
+                tuesday={},
+                wednesday={},
+                thursday={},
+                friday={},
+                saturday={},
+                sunday={},
+            ),
+            datetime(year=2026, month=11, day=2, hour=8, minute=50),
+            [
+                {
+                    "date": FakeDatetime(year=2026, month=11, day=2, hour=9, minute=0),
+                    "slots_available": 2,
+                    "client_ids": set(),
+                    "service_id": lf("service.id"),
+                },
+                {
+                    "date": FakeDatetime(year=2026, month=11, day=2, hour=9, minute=30),
+                    "slots_available": 2,
+                    "client_ids": set(),
+                    "service_id": lf("service.id"),
+                },
+                {
+                    "date": FakeDatetime(year=2026, month=11, day=9, hour=8, minute=0),
+                    "slots_available": 1,
+                    "client_ids": set(),
+                    "service_id": lf("service.id"),
+                },
+            ],
+        ),
+        (
+            timedelta(days=7),
+            AvailabilityFactory.build(
                 monday={},
                 tuesday={},
                 wednesday={},
@@ -351,8 +382,35 @@ def _get_available_date_attributes(available_date: AvailableDate) -> AvailableDa
                 saturday={},
                 sunday={},
             ),
-            datetime(year=2026, month=11, day=2, hour=8, minute=0),
+            datetime(year=2026, month=11, day=2, hour=8, minute=50),
             [],
+        ),
+        (
+            timedelta(days=7, hours=20),
+            AvailabilityFactory.build(
+                monday={},
+                tuesday={QuarterOfHourFactory.build(hour=3, quarter=0): 1},
+                wednesday={},
+                thursday={},
+                friday={},
+                saturday={},
+                sunday={},
+            ),
+            datetime(year=2026, month=11, day=2, hour=8, minute=0),
+            [
+                {
+                    "date": FakeDatetime(year=2026, month=11, day=3, hour=3, minute=0),
+                    "slots_available": 1,
+                    "client_ids": set(),
+                    "service_id": lf("service.id"),
+                },
+                {
+                    "date": FakeDatetime(year=2026, month=11, day=10, hour=3, minute=0),
+                    "slots_available": 1,
+                    "client_ids": set(),
+                    "service_id": lf("service.id"),
+                },
+            ],
         ),
     ],
 )
