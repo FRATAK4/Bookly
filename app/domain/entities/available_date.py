@@ -19,9 +19,6 @@ class AvailableDate(Entity, Notifiable):
         client_ids: set[UUID],
         service_id: UUID,
     ) -> None:
-        self._check_date(date)
-        self._check_slots_available(slots_available)
-
         super().__init__(id_)
         self.date = date
         self.slots_available = slots_available
@@ -32,7 +29,10 @@ class AvailableDate(Entity, Notifiable):
     def register(
         cls, date: datetime, slots_available: int, service_id: UUID
     ) -> AvailableDate:
-        return cls(uuid4(), date, slots_available, set(), service_id)
+        available_date = cls(uuid4(), date, slots_available, set(), service_id)
+        available_date._check_date(date)
+        available_date._check_slots_available(slots_available)
+        return available_date
 
     def book(self, client_id: UUID) -> None:
         if self.date < datetime.now():
