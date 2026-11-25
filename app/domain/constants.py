@@ -19,12 +19,12 @@ EMAIL_REGEX = {
     "description": "Email has to be a valid address containing an '@' symbol and a domain",
 }
 PHONE_REGEX = {
-    "regex": r"^\\+?[1-9][0-9]{7,14}$",
+    "regex": r"^\+?[1-9][0-9]{7,14}$",
     "description": "Phone number has to be 8 to 15 digits long and may start with a '+' sign",
 }
 USER_NAME_REGEX = {
-    "regex": r"^[a-zA-Z][a-zA-Z\s\-']{0,28}[a-zA-Z]$",
-    "description": "Name has to be 2 to 30 characters long, start and end with a letter, and contain only English letters, spaces, hyphens, or apostrophes",
+    "regex": r"^[a-zA-Z0-9\s\-']{2,30}$",
+    "description": "Name has to be 2 to 30 characters long and contain only English letters, digits, spaces, hyphens, or apostrophes",
 }
 PASSWORD_REGEX = {
     "regex": r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$",
@@ -34,3 +34,11 @@ PASSWORD_REGEX = {
 MAX_SLOTS_AVAILABLE = 1000
 MIN_IN_ADVANCE_TIME, MAX_IN_ADVANCE_TIME = timedelta(weeks=1), timedelta(weeks=12)
 MAX_SERVICE_COUNT = 30
+
+
+def NOTIFICATION_FORMAT(model: str, field: str, message: str) -> str:
+    return f"{model} {field}: {message}"
+
+
+def VALIDATION_ERROR_DESCRIPTION_FORMAT(errors: list[str]) -> str:
+    return "Validation error: " + "; ".join(errors)

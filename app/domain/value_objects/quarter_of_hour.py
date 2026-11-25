@@ -16,7 +16,7 @@ class QuarterOfHour(Notifiable):
         self._check_quarter()
 
     def __str__(self) -> str:
-        return str(self.hour) + ("00" if self.quarter == 0 else str(self.quarter * 15))
+        return f"{self.hour:02d}:{self.quarter * 15:02d}"
 
     def _check_hour(self) -> None:
         if not 0 <= self.hour <= 23:

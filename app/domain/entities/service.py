@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
 from uuid import UUID, uuid4
 
 from app.domain.constants import MAX_IN_ADVANCE_TIME, MIN_IN_ADVANCE_TIME, NAME_REGEX
@@ -50,7 +50,7 @@ class Service(Entity, NotifiableExecutor):
             uuid4(), name, price, availability, in_advance_reservation_time, business_id
         )
 
-    def edit(self, name: str | None, price: Price | None) -> None:
+    def edit(self, name: str | None = None, price: Price | None = None) -> None:
         if name is not None:
             self._check_name(name)
         if price is not None:
@@ -66,35 +66,25 @@ class Service(Entity, NotifiableExecutor):
     def initialize_available_dates(self) -> list[AvailableDate]:
         available_dates = []
 
-        now = datetime.now()
-        today = True
-        current_date = datetime(
-            now.year, now.month, now.day, now.hour, (now.minute // 15 + 1) * 15
-        )
-        end_date = current_date + self.in_advance_reservation_time
-        while current_date <= end_date:
+        start_date = datetime.now()
+        end_date = start_date + self.in_advance_reservation_time
+        day = start_date.date()
+        while day <= end_date.date():
             for quarter_of_hour, slots_number in self.availability.get_by_day_number(
-                current_date.weekday()
+                day.weekday()
             ).items():
-                if today and timedelta(
-                    hours=quarter_of_hour.hour, minutes=quarter_of_hour.quarter * 15
-                ) <= timedelta(hours=current_date.hour, minutes=current_date.minute):
-                    continue
-                available_dates.append(
-                    AvailableDate.register(
-                        datetime(
-                            year=current_date.year,
-                            month=current_date.month,
-                            day=current_date.day,
-                            hour=quarter_of_hour.hour,
-                            minute=quarter_of_hour.quarter * 15,
-                        ),
-                        slots_number,
-                        self.id,
-                    )
+                slot = datetime.combine(
+                    day, time(quarter_of_hour.hour, quarter_of_hour.quarter * 15)
                 )
-            today = False
-            current_date += timedelta(days=1)
+                if start_date <= slot <= end_date:
+                    available_dates.append(
+                        AvailableDate.register(
+                            slot,
+                            slots_number,
+                            self.id,
+                        )
+                    )
+            day += timedelta(days=1)
 
         return available_dates
 
@@ -120,6 +110,6 @@ class Service(Entity, NotifiableExecutor):
                 Notification(
                     model="Service",
                     field="in advance reservation time",
-                    message=f"{in_advance_reservation_time} is out of <{MIN_IN_ADVANCE_TIME}, {MAX_IN_ADVANCE_TIME} range>",
+                    message=f"{in_advance_reservation_time} is out of <{MIN_IN_ADVANCE_TIME}, {MAX_IN_ADVANCE_TIME}> range",
                 )
             )

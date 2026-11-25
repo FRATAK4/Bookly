@@ -22,4 +22,4 @@ repos:
     hooks:
       - id: mypy
         args: [--config-file=mypy.ini]
-        additional_dependencies: [python-dotenv, pymongo, Flask, pydantic, pytest]
+        additional_dependencies: [pytest-lazy-fixtures, pytest-freezer, types-factory-boy, pytest-factoryboy, python-dotenv, pymongo, Flask, pydantic, pytest]

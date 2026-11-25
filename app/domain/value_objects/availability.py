@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 
 from app.domain.constants import MAX_SLOTS_AVAILABLE
 from app.domain.error_notification.interfaces import Notifiable
@@ -17,8 +17,8 @@ class Availability(Notifiable):
     sunday: dict[QuarterOfHour, int]
 
     def __post_init__(self) -> None:
-        for day_of_week, quarter_dict in vars(self).items():
-            self._check_day_of_week(day_of_week, quarter_dict)
+        for field in fields(self):
+            self._check_day_of_week(field.name, getattr(self, field.name))
 
     def get_by_day_number(self, day_number: int) -> dict[QuarterOfHour, int]:
         day_dict = {

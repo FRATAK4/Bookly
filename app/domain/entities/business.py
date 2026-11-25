@@ -118,12 +118,12 @@ class Business(Entity, NotifiableExecutor):
             )
 
     def _check_service_count(self, service_count: int) -> None:
-        if service_count > MAX_SERVICE_COUNT:
+        if service_count > MAX_SERVICE_COUNT or service_count < 0:
             self.add_notification(
                 Notification(
                     model="Business",
                     field="service count",
-                    message=f"number of services exceeds {MAX_SERVICE_COUNT}",
+                    message=f"number of services not in <0, {MAX_SERVICE_COUNT}> range",
                 )
             )
 
