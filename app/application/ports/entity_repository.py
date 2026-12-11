@@ -9,15 +9,15 @@ T = TypeVar("T")
 
 class EntityRepository[T: Entity](ABC):
     @abstractmethod
-    def insert(self, entity: T) -> None:
+    def insert(self, entity: T) -> T:
         pass
 
     @abstractmethod
-    def get(self, id_: UUID) -> T:
+    def get(self, id_: UUID) -> T | None:
         pass
 
     @abstractmethod
-    def update(self, entity: T) -> None:
+    def update(self, entity: T) -> T | None:
         pass
 
     @abstractmethod

@@ -17,3 +17,7 @@ class IncorrectPasswordError(DomainError):
     def __init__(self, password: str) -> None:
         self.description = f"{password} is incorrect"
         super().__init__(self.description)
+
+
+class ConflictError(DomainError):
+    pass
