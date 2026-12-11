@@ -28,6 +28,7 @@ class FakeUserRepository(EntityRepository[User]):
     def update(self, entity: User) -> User | None:
         if entity not in self.session:
             return None
+        self.session.remove(entity)
         self.session.add(entity)
         return entity
 
