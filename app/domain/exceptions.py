@@ -1,4 +1,5 @@
 from app.domain.constants import VALIDATION_ERROR_DESCRIPTION_FORMAT
+from app.domain.entities.entity import Entity
 
 
 class DomainError(Exception):
@@ -19,5 +20,6 @@ class IncorrectPasswordError(DomainError):
         super().__init__(self.description)
 
 
-class ConflictError(DomainError):
-    pass
+class EntityAlreadyExistsError(DomainError):
+    def __init__(self, entity_type: type[Entity]) -> None:
+        self.description = f"This {entity_type.__name__} already exists"
